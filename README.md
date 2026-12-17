@@ -46,9 +46,9 @@ A change that doesn't affect users (docs, CI) can use `npm run changeset -- --em
 
 ## One-time setup
 
-1. **GitHub**: create the `sk-design-system` repository and push. Under *Settings → Actions →
-   General*, allow GitHub Actions to create pull requests.
-2. **Chromatic**: sign in at chromatic.com with GitHub, add the project, and save its token as the
+1. **GitHub** (done): the repository exists. Under *Settings → Actions →
+   General*, GitHub Actions is allowed to create pull requests.
+2. **Chromatic** (done): sign in at chromatic.com with GitHub, add the project, and save its token as the
    repository secret `CHROMATIC_PROJECT_TOKEN`.
 3. **npm**: create an account, then publish the first version by hand (`npm login`,
    `npm run build`, `npm publish`). Afterwards, in the package settings, add a *trusted publisher*:
