@@ -1,0 +1,29 @@
+name: Release
+on:
+  push:
+    branches: [main]
+
+concurrency: release
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write # npm trusted publishing: no npm token is stored
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      # Opens the "Version Packages" pull request; once that is merged, publishes to npm.
+      - uses: changesets/action@v2
+        with:
+          version-script: npm run version-packages
+          # Publishes only after the one-time npm setup (see README) is done.
+          publish-script: ${{ vars.NPM_PUBLISH == 'true' && 'npm run release' || '' }}

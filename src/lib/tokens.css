@@ -1,0 +1,20 @@
+/* Design tokens. Override any of them on :root (or a theme selector) in the consuming app. */
+:root {
+	--sk-color-text: #18181b;
+	--sk-color-text-muted: #52525b;
+	--sk-color-surface: #ffffff;
+	--sk-color-border: #d4d4d8;
+	--sk-color-primary: #27272a;
+	--sk-color-primary-hover: #3f3f46;
+	--sk-color-on-primary: #ffffff;
+	--sk-color-danger: #b91c1c;
+	--sk-color-danger-hover: #991b1b;
+	--sk-color-focus: #2563eb;
+	--sk-radius: 0.375rem;
+	--sk-space-1: 0.25rem;
+	--sk-space-2: 0.5rem;
+	--sk-space-3: 0.75rem;
+	--sk-space-4: 1rem;
+	--sk-font: ui-sans-serif, system-ui, sans-serif;
+	--sk-font-size: 0.875rem;
+}
